@@ -72,5 +72,5 @@ py-mcp.sh                   # 守护进程管理脚本 (start/stop/restart/statu
 ```bash
 make check   # 唯一通过判据
 ```
-   测试基线现状：已重建为 `tests/test_tools.py`（9 工具契约）、`tests/test_registry.py`（注册表契约）、`tests/test_server.py`（传输层）、`tests/conftest.py`（sys.path 注入），当前 22 项全部通过。pytest 安装在 `python3.14` 解释器下，`Makefile` 已固定 `PYTHON ?= python3.14`；若切换解释器用 `make PYTHON=python3`。`make check` 是唯一通过判据，不得凭空声称已通过。
+   测试基线现状：已重建为 `tests/test_tools.py`（8 工具契约）、`tests/test_registry.py`（注册表契约）、`tests/test_server.py`（传输层）、`tests/conftest.py`（sys.path 注入），当前 24 项全部通过。pytest 安装在 `python3.14` 解释器下，`Makefile` 已固定 `PYTHON ?= python3.14`；若切换解释器用 `make PYTHON=python3`。`make check` 是唯一通过判据，不得凭空声称已通过。
 未经用户明确确认，不得直接改动代码或执行提交/推送。
