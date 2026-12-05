@@ -3,6 +3,7 @@ from io import BytesIO
 import json
 from src.server import MCPRequestHandler
 from src import server as server_module
+from tests.test_registry import EXPECTED_TOOLS
 
 class DummyServer:
     server_address = ("127.0.0.1", 3000)
@@ -106,17 +107,7 @@ def test_tools_list_all_renamed_tools():
     body_part = raw_resp.split("\r\n\r\n", 1)[1]
     data = json.loads(body_part)
     names = {tool["name"] for tool in data["result"]["tools"]}
-    expected = {
-        "read_file_or_outline",
-        "patch_file",
-        "list_directory",
-        "search_codebase",
-        "move_or_delete_file",
-        "inspect_file_meta",
-        "find_process",
-        "take_github",
-    }
-    assert expected == names
+    assert EXPECTED_TOOLS == names
 
 
 def test_unauthorized_rejected_and_closes_connection(monkeypatch):

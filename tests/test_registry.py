@@ -13,6 +13,8 @@ EXPECTED_TOOLS = {
     "inspect_file_meta",
     "find_process",
     "take_github",
+    "read_foreground",
+    "control_foreground",
 }
 
 
@@ -38,6 +40,19 @@ def test_annotations_passed_through():
     tool = registry.get_tool("find_process")
     assert tool.annotations.get("readOnlyHint") is True
     assert tool.to_mcp_format()["annotations"]["readOnlyHint"] is True
+
+
+def test_foreground_tool_annotations():
+    read_tool = registry.get_tool("read_foreground")
+    assert read_tool.annotations.get("readOnlyHint") is True
+    control_tool = registry.get_tool("control_foreground")
+    assert control_tool.annotations.get("readOnlyHint") is False
+
+
+def test_control_foreground_schema_has_token():
+    schema = registry.get_tool("control_foreground").parameters
+    assert set(schema["properties"]) == {"package", "action", "x", "y", "token"}
+    assert set(schema["required"]) == {"package", "action", "x", "y"}
 
 
 def test_descriptions_not_empty():

@@ -1,4 +1,4 @@
-"""9 大核心工具的契约测试。临时文件统一落在沙箱内的 .mcp_test_tmp 目录。"""
+"""核心工具的契约测试。临时文件统一落在沙箱内的 .mcp_test_tmp 目录。"""
 
 import os
 import shutil

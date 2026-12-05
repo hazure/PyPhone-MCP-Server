@@ -84,6 +84,20 @@ chmod +x py-mcp.sh
 | `inspect_file_meta` | 查看文件大小、权限模式、最后修改时间及 SHA-256 哈希 |
 | `find_process` | 免 root 解析 `/proc` 表，探查本地监听端口与对应进程 |
 | `take_github` | 统一 Git 与 GitHub CLI 接口，完全开放 git 与 gh 母命令与子命令执行权限 |
+| `read_foreground` | 读取前台应用包名、活动名与 UI 节点树（只读，`su -c` 已授权） |
+| `control_foreground` | 对前台应用执行受控点击，**默认需审核**：两段式一次性令牌 + 包名白名单 + 前台校验。代码就绪，待 `ALLOWED_PACKAGE` 配置后启用；系统应用拒绝待实现 |
+
+#### 前台控制配置
+
+`control_foreground` 需要显式配置白名单包名，否则一律拒绝：
+
+```bash
+export ALLOWED_PACKAGE=com.example.app   # 留空 = 全部拒绝
+export CONTROL_TOKEN_TTL_SECONDS=120     # 令牌有效期，单次有效
+export UIAUTOMATOR_DUMP_TIMEOUT_SECONDS=10
+```
+
+调用流程为两段式：第一次不带 `token` 调用返回 `{status:"pending", token, expires_in_seconds, issued_at}`，第二次携带该 `token` 才执行；令牌单次有效，过期或复用均拒绝。
 
 ### 许可证
 
